@@ -90,7 +90,7 @@ final product = settings.arguments as Product;
 
 Ürün verileri, eğitimde verilen `https://wantapi.com/products.php` adresinin yanıtından alınıp `assets/data/products.json` dosyasına kaydedilmiştir. Uygulama bu dosyayı `rootBundle` ile okuyarak API isteğini **simüle eder** ve her ürünü `Product.fromJson` ile modele dönüştürür.
 
-Banner (`https://wantapi.com/assets/banner.png`) ve ürün görselleri aynı kaynaktan alınıp `assets/images/` altına eklenmiştir. Görseller `Image.asset` ile gösterildiği için uygulama internet bağlantısı olmadan da çalışır.
+Banner (`https://wantapi.com/assets/banner.png`) ve ürün görselleri aynı kaynaktan alınıp `assets/images/` altına eklenmiştir. Banner üzerindeki yazı, mağaza adı (MEREN STORE) ve iletişim adresiyle değiştirilmiştir. Görseller `Image.asset` ile gösterildiği için uygulama internet bağlantısı olmadan da çalışır.
 
 > Bu adresler gerçek bir e-ticaret altyapısını temsil etmez; yalnızca eğitim ve demo amaçlıdır.
 
