@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'routes.dart';
 import 'theme/app_theme.dart';
+import 'widgets/phone_frame.dart';
 
 void main() {
   runApp(const MiniKatalogApp());
@@ -19,6 +20,9 @@ class MiniKatalogApp extends StatelessWidget {
       theme: AppTheme.light,
       initialRoute: AppRoutes.home,
       onGenerateRoute: AppRoutes.onGenerateRoute,
+      // Chrome/Windows'ta uygulamayı telefon çerçevesi içinde göster.
+      builder: (context, child) =>
+          PhoneFrame.enabled ? PhoneFrame(child: child!) : child!,
     );
   }
 }
