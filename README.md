@@ -1,14 +1,22 @@
 # Mini Katalog Uygulaması
 
-Flutter günlük eğitimi kapsamında geliştirilen, ürünlerin listelendiği, detaylarının görüntülendiği ve basit bir sepet simülasyonu içeren mobil katalog uygulaması.
+Flutter günlük eğitimi kapsamında geliştirilen **meren** mağazasının, ürünlerin listelendiği, detaylarının görüntülendiği ve basit bir sepet simülasyonu içeren mobil katalog uygulaması.
 
 Uygulama; widget yapısı, sayfa geçişleri (Navigator / Named Routes), route argümanları, JSON verisinden model oluşturma, `GridView` ile kart tabanlı tasarım, asset yönetimi ve basit state güncelleme konularını uygulamalı olarak gösterir. Eğitim kapsamı gereği **ekstra paket kullanılmamıştır**; yalnızca Flutter SDK (`material.dart`) kullanılmıştır.
 
 ## Ekran Görüntüleri
 
-| Keşfet (Ana Sayfa) | Kategori Filtresi | Ürün Detayı | Sepet | Boş Sepet |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="screenshots/01_kesfet.png" width="170"> | <img src="screenshots/02_filtre.png" width="170"> | <img src="screenshots/03_detay.png" width="170"> | <img src="screenshots/04_sepet.png" width="170"> | <img src="screenshots/05_bos_sepet.png" width="170"> |
+**Açık mod**
+
+| Keşfet (Ana Sayfa) | Ürün Detayı | Sepet |
+|:---:|:---:|:---:|
+| <img src="screenshots/01_kesfet.png" width="220"> | <img src="screenshots/02_detay.png" width="220"> | <img src="screenshots/03_sepet.png" width="220"> |
+
+**Karanlık mod**
+
+| Keşfet (Ana Sayfa) | Ürün Detayı | Sepet | İletişim |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/04_kesfet_karanlik.png" width="180"> | <img src="screenshots/05_detay_karanlik.png" width="180"> | <img src="screenshots/06_sepet_karanlik.png" width="180"> | <img src="screenshots/07_iletisim_karanlik.png" width="180"> |
 
 ## Özellikler
 
@@ -16,6 +24,9 @@ Uygulama; widget yapısı, sayfa geçişleri (Navigator / Named Routes), route a
 - **Ürün detayı:** büyük ürün görseli, açıklama, özellik kutuları, fiyat ve "Sepete Ekle" butonu
 - **Sepet (simülasyon):** `ListView` + `ListTile` ile ürünler, adet arttırma/azaltma, toplam tutar, "Siparişi Tamamla"
 - Sepet ikonundaki rozet, sepete ürün eklendikçe tüm sayfalarda anında güncellenir
+- **Karanlık mod:** ana sayfadaki ay/güneş butonu ile açık ve karanlık tema arasında geçiş
+- Sayfa sonunda mağaza adı ve iletişim adresi (meren@gmail.com)
+- Chrome veya Windows'ta açıldığında uygulama ekranda telefon çerçevesi içinde gösterilir
 - Sade siyah-beyaz Material 3 teması
 
 ## Kullanılan Teknolojiler
@@ -33,7 +44,7 @@ lib/
 ├── main.dart                       # Uygulama girişi (MaterialApp)
 ├── routes.dart                     # Named route tanımları, route argümanları
 ├── theme/
-│   └── app_theme.dart              # Uygulama teması
+│   └── app_theme.dart              # Açık/karanlık tema, tema geçişi, mağaza bilgileri
 ├── models/
 │   └── product.dart                # Ürün modeli (fromJson / toJson)
 ├── data/
@@ -47,7 +58,9 @@ lib/
     ├── product_card.dart           # GridView ürün kartı
     ├── product_image.dart          # Image.asset ile ürün görseli
     ├── cart_button.dart            # Rozetli sepet butonu
-    └── back_app_bar.dart           # "< Geri" başlıklı AppBar
+    ├── back_app_bar.dart           # "< Geri" başlıklı AppBar
+    ├── theme_toggle_button.dart    # Açık/karanlık mod butonu
+    └── phone_frame.dart            # Web/Windows'ta telefon çerçevesi
 assets/
 ├── data/products.json              # Ürün verisi (JSON)
 └── images/
@@ -99,6 +112,10 @@ Banner (`https://wantapi.com/assets/banner.png`) ve ürün görselleri aynı kay
 4. Android Emulator'ü başlatın (veya fiziksel Android cihaz bağlayın) ve uygulamayı çalıştırın:
    ```bash
    flutter run
+   ```
+   Emülatör yoksa Chrome'da da çalıştırabilirsiniz; uygulama telefon çerçevesi içinde açılır:
+   ```bash
+   flutter run -d chrome
    ```
 
 Testleri çalıştırmak için:

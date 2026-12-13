@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../data/cart.dart';
 import '../models/product.dart';
-import '../theme/app_theme.dart';
 import '../widgets/back_app_bar.dart';
 import '../widgets/product_image.dart';
 
@@ -13,6 +12,7 @@ class CartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cart = Cart.instance;
+    final cs = Theme.of(context).colorScheme;
 
     return ListenableBuilder(
       listenable: cart,
@@ -26,12 +26,8 @@ class CartScreen extends StatelessWidget {
               : ListView.separated(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   itemCount: items.length,
-                  separatorBuilder: (_, _) => const Divider(
-                    height: 1,
-                    indent: 16,
-                    endIndent: 16,
-                    color: AppTheme.borderGrey,
-                  ),
+                  separatorBuilder: (_, _) =>
+                      const Divider(height: 1, indent: 16, endIndent: 16),
                   itemBuilder: (context, index) =>
                       _CartTile(item: items[index]),
                 ),
@@ -43,23 +39,23 @@ class CartScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.surfaceGrey,
+                    color: cs.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
                       Icon(
                         Icons.info_outline,
                         size: 18,
-                        color: AppTheme.textGrey,
+                        color: cs.onSurfaceVariant,
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           'Bu bir sipariş simülasyonudur, ödeme alınmaz.',
                           style: TextStyle(
                             fontSize: 12,
-                            color: AppTheme.textGrey,
+                            color: cs.onSurfaceVariant,
                           ),
                         ),
                       ),
@@ -70,11 +66,11 @@ class CartScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Text(
+                      Text(
                         'Toplam',
                         style: TextStyle(
                           fontSize: 15,
-                          color: AppTheme.textGrey,
+                          color: cs.onSurfaceVariant,
                         ),
                       ),
                       const Spacer(),
@@ -118,7 +114,9 @@ class _CartTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     final product = item.product;
+
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       leading: ClipRRect(
@@ -140,17 +138,17 @@ class _CartTile extends StatelessWidget {
             product.tagline,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12, color: AppTheme.textGrey),
+            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 2),
           Text(
             item.quantity > 1
                 ? '${product.formattedPrice}  ×${item.quantity}'
                 : product.formattedPrice,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: cs.onSurface,
             ),
           ),
         ],
@@ -162,13 +160,13 @@ class _CartTile extends StatelessWidget {
             tooltip: 'Azalt',
             onPressed: () => Cart.instance.decrease(product),
             icon: const Icon(Icons.remove_circle_outline),
-            color: AppTheme.textGrey,
+            color: cs.onSurfaceVariant,
           ),
           IconButton(
             tooltip: 'Arttır',
             onPressed: () => Cart.instance.add(product),
             icon: const Icon(Icons.add_circle_outline),
-            color: AppTheme.textGrey,
+            color: cs.onSurfaceVariant,
           ),
         ],
       ),
@@ -181,24 +179,25 @@ class _EmptyCart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    final cs = Theme.of(context).colorScheme;
+    return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             Icons.shopping_cart_outlined,
             size: 56,
-            color: AppTheme.textGrey,
+            color: cs.onSurfaceVariant,
           ),
-          SizedBox(height: 12),
-          Text(
+          const SizedBox(height: 12),
+          const Text(
             'Sepetin boş',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Text(
             'Alışverişe başlamak için ürün ekle',
-            style: TextStyle(fontSize: 13, color: AppTheme.textGrey),
+            style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
           ),
         ],
       ),

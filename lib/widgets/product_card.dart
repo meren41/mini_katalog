@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../models/product.dart';
 import '../routes.dart';
-import '../theme/app_theme.dart';
 import 'product_image.dart';
 
 /// GridView içinde kullanılan ürün kartı.
@@ -13,6 +12,7 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       // Ürün nesnesi route argümanı olarak detay sayfasına gönderilir.
@@ -26,7 +26,7 @@ class ProductCard extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: ColoredBox(
-                color: AppTheme.surfaceGrey,
+                color: cs.surfaceContainerHighest,
                 child: Hero(
                   tag: 'product-${product.id}',
                   child: ProductImage(product: product),
@@ -46,7 +46,7 @@ class ProductCard extends StatelessWidget {
             product.tagline,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12, color: AppTheme.textGrey),
+            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 4),
           Text(

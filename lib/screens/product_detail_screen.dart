@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../data/cart.dart';
 import '../models/product.dart';
-import '../theme/app_theme.dart';
 import '../widgets/back_app_bar.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_image.dart';
@@ -46,6 +45,8 @@ class ProductDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: const BackAppBar(label: 'Geri', actions: [CartButton()]),
       body: ListView(
@@ -53,7 +54,7 @@ class ProductDetailScreen extends StatelessWidget {
           AspectRatio(
             aspectRatio: 1.15,
             child: ColoredBox(
-              color: AppTheme.surfaceGrey,
+              color: cs.surfaceContainerHighest,
               child: Hero(
                 tag: 'product-${product.id}',
                 child: ProductImage(product: product),
@@ -75,19 +76,16 @@ class ProductDetailScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   product.tagline,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppTheme.textGrey,
-                  ),
+                  style: TextStyle(fontSize: 14, color: cs.onSurfaceVariant),
                 ),
                 const SizedBox(height: 20),
                 const _SectionTitle('Açıklama'),
                 Text(
                   product.description,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     height: 1.5,
-                    color: Color(0xFF4B5563),
+                    color: cs.onSurface.withValues(alpha: 0.75),
                   ),
                 ),
                 if (product.specs.isNotEmpty) ...[
@@ -120,8 +118,8 @@ class ProductDetailScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Container(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-          decoration: const BoxDecoration(
-            border: Border(top: BorderSide(color: AppTheme.borderGrey)),
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: cs.outlineVariant)),
           ),
           child: Row(
             children: [
@@ -129,9 +127,9 @@ class ProductDetailScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Fiyat',
-                    style: TextStyle(fontSize: 12, color: AppTheme.textGrey),
+                    style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                   ),
                   Text(
                     product.formattedPrice,
@@ -192,10 +190,11 @@ class _SpecTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        border: Border.all(color: AppTheme.borderGrey),
+        border: Border.all(color: cs.outlineVariant),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -203,7 +202,7 @@ class _SpecTile extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 11, color: AppTheme.textGrey),
+            style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 4),
           Text(

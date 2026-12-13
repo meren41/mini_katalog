@@ -2,7 +2,7 @@
     <!-- Ürün ve banner görselleri ağdan yüklendiği için gerekli. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Mini Katalog"
+        android:label="Meren"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

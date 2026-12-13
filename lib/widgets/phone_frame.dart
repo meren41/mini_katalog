@@ -20,9 +20,10 @@ class PhoneFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final outer = MediaQuery.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return ColoredBox(
-      color: const Color(0xFFE9EBEF),
+      color: isDark ? const Color(0xFF26272B) : const Color(0xFFE9EBEF),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -35,6 +36,11 @@ class PhoneFrame extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFF111111),
                 borderRadius: BorderRadius.circular(56),
+                // Karanlık modda çerçeve arka planda kaybolmasın.
+                border: Border.all(
+                  color: isDark ? const Color(0xFF4A4B52) : Colors.transparent,
+                  width: 2,
+                ),
                 boxShadow: const [
                   BoxShadow(
                     color: Color(0x33000000),
@@ -80,7 +86,7 @@ class PhoneFrame extends StatelessWidget {
                             width: 130,
                             height: 5,
                             decoration: BoxDecoration(
-                              color: Colors.black,
+                              color: Theme.of(context).colorScheme.onSurface,
                               borderRadius: BorderRadius.circular(3),
                             ),
                           ),
@@ -104,17 +110,18 @@ class _StatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurface;
     return IgnorePointer(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 28),
         child: Row(
           children: [
-            const Text(
+            Text(
               '9:41',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
-                color: Colors.black,
+                color: color,
                 decoration: TextDecoration.none,
               ),
             ),
@@ -128,11 +135,11 @@ class _StatusBar extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            const Icon(Icons.signal_cellular_alt, size: 16),
+            Icon(Icons.signal_cellular_alt, size: 16, color: color),
             const SizedBox(width: 4),
-            const Icon(Icons.wifi, size: 16),
+            Icon(Icons.wifi, size: 16, color: color),
             const SizedBox(width: 4),
-            const Icon(Icons.battery_full, size: 18),
+            Icon(Icons.battery_full, size: 18, color: color),
           ],
         ),
       ),

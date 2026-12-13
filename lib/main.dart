@@ -14,15 +14,23 @@ class MiniKatalogApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Mini Katalog',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      initialRoute: AppRoutes.home,
-      onGenerateRoute: AppRoutes.onGenerateRoute,
-      // Chrome/Windows'ta uygulamayı telefon çerçevesi içinde göster.
-      builder: (context, child) =>
-          PhoneFrame.enabled ? PhoneFrame(child: child!) : child!,
+    // Tema modu değişince MaterialApp yeniden çizilir.
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.instance,
+      builder: (context, mode, _) {
+        return MaterialApp(
+          title: StoreInfo.name,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: mode,
+          initialRoute: AppRoutes.home,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+          // Chrome/Windows'ta uygulamayı telefon çerçevesi içinde göster.
+          builder: (context, child) =>
+              PhoneFrame.enabled ? PhoneFrame(child: child!) : child!,
+        );
+      },
     );
   }
 }

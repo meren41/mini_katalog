@@ -5,6 +5,7 @@ import '../models/product.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_card.dart';
+import '../widgets/theme_toggle_button.dart';
 
 /// Ana sayfa (Keşfet): arama, banner, kategori filtresi ve ürün listesi.
 class HomeScreen extends StatefulWidget {
@@ -47,6 +48,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
     return Scaffold(
       body: SafeArea(
         child: FutureBuilder<List<Product>>(
@@ -62,23 +65,26 @@ class _HomeScreenState extends State<HomeScreen> {
 
             return CustomScrollView(
               slivers: [
-                SliverToBoxAdapter(child: _buildHeader()),
+                SliverToBoxAdapter(child: _buildTopBar()),
+                SliverToBoxAdapter(child: _buildHeader(cs)),
                 SliverToBoxAdapter(child: _buildSearch()),
                 SliverToBoxAdapter(child: _buildBanner()),
                 SliverToBoxAdapter(child: _buildCategories()),
                 if (products.isEmpty)
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: Text(
-                        'Aramana uygun ürün bulunamadı.',
-                        style: TextStyle(color: AppTheme.textGrey),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 60),
+                      child: Center(
+                        child: Text(
+                          'Aramana uygun ürün bulunamadı.',
+                          style: TextStyle(color: cs.onSurfaceVariant),
+                        ),
                       ),
                     ),
                   )
                 else
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                     sliver: SliverGrid.builder(
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
@@ -92,6 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ProductCard(product: products[index]),
                     ),
                   ),
+                SliverToBoxAdapter(child: _buildFooter(cs)),
               ],
             );
           },
@@ -100,29 +107,43 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  /// Mağaza adı, tema butonu ve sepet.
+  Widget _buildTopBar() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 8, 0),
+      padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Keşfet',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
-                ),
-                SizedBox(height: 2),
-                Text(
-                  'Sana en uygun cihazı bul',
-                  style: TextStyle(fontSize: 14, color: AppTheme.textGrey),
-                ),
-              ],
+          Text(
+            StoreInfo.name.toLowerCase(),
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.5,
             ),
           ),
+          const Spacer(),
+          const ThemeToggleButton(),
           const CartButton(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader(ColorScheme cs) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Keşfet',
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            'Sana en uygun cihazı bul',
+            style: TextStyle(fontSize: 14, color: cs.onSurfaceVariant),
+          ),
         ],
       ),
     );
@@ -170,6 +191,34 @@ class _HomeScreenState extends State<HomeScreen> {
             onSelected: (_) => setState(() => _selectedCategory = category),
           );
         },
+      ),
+    );
+  }
+
+  /// Sayfa sonundaki mağaza ve iletişim bilgisi.
+  Widget _buildFooter(ColorScheme cs) {
+    final grey = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+      child: Column(
+        children: [
+          const Divider(height: 32),
+          Text(
+            StoreInfo.name.toLowerCase(),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.mail_outline, size: 14, color: cs.onSurfaceVariant),
+              const SizedBox(width: 6),
+              Text(StoreInfo.email, style: grey),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text('© 2026 ${StoreInfo.name} · Eğitim amaçlı demo', style: grey),
+        ],
       ),
     );
   }
