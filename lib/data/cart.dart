@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/product.dart';
 
-/// Sepetteki tek bir satır (ürün + adet).
+/// Sepetteki bir satır (ürün + adet).
 class CartItem {
   final Product product;
   int quantity;
@@ -16,7 +16,7 @@ class CartItem {
 ///
 /// Ekstra paket kullanmadan state yönetimi için Flutter'ın kendi
 /// [ChangeNotifier] sınıfı kullanılır. Ekranlar [ListenableBuilder] ile
-/// sepeti dinler ve değişiklikte yeniden çizilir.
+/// sepeti dinler ve her değişiklikte yeniden çizilir.
 class Cart extends ChangeNotifier {
   Cart._();
   static final Cart instance = Cart._();
@@ -25,11 +25,9 @@ class Cart extends ChangeNotifier {
 
   List<CartItem> get items => _items.values.toList();
 
-  int get itemCount =>
-      _items.values.fold(0, (sum, item) => sum + item.quantity);
+  int get itemCount => _items.values.fold(0, (sum, i) => sum + i.quantity);
 
-  double get totalPrice =>
-      _items.values.fold(0, (sum, item) => sum + item.total);
+  double get totalPrice => _items.values.fold(0, (sum, i) => sum + i.total);
 
   bool contains(Product product) => _items.containsKey(product.id);
 
@@ -51,11 +49,6 @@ class Cart extends ChangeNotifier {
     } else {
       _items.remove(product.id);
     }
-    notifyListeners();
-  }
-
-  void remove(Product product) {
-    _items.remove(product.id);
     notifyListeners();
   }
 

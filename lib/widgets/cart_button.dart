@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/cart.dart';
 import '../routes.dart';
 
-/// AppBar'da sepet ikonunu ve ürün sayısı rozetini gösterir.
+/// Sepet ikonu; sepetteki ürün sayısını rozet olarak gösterir.
 class CartButton extends StatelessWidget {
   const CartButton({super.key});
 
@@ -18,6 +18,7 @@ class CartButton extends StatelessWidget {
           onPressed: () => Navigator.pushNamed(context, AppRoutes.cart),
           icon: Badge(
             isLabelVisible: count > 0,
+            backgroundColor: Colors.black,
             label: Text('$count'),
             child: const Icon(Icons.shopping_bag_outlined),
           ),

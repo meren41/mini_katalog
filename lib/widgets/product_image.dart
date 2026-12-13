@@ -1,30 +1,28 @@
 import 'package:flutter/material.dart';
 
-/// Ürün görselini ağdan yükler; yüklenemezse yerel asset'i gösterir.
+import '../models/product.dart';
+
+/// Ürün görselini proje içindeki asset'ten gösterir (Image.asset).
+/// Görsel bulunamazsa yedek görsel gösterilir.
 class ProductImage extends StatelessWidget {
-  final String url;
+  final Product product;
   final BoxFit fit;
 
-  const ProductImage({super.key, required this.url, this.fit = BoxFit.contain});
+  const ProductImage({
+    super.key,
+    required this.product,
+    this.fit = BoxFit.cover,
+  });
 
   static const String placeholder = 'assets/images/placeholder.png';
 
   @override
   Widget build(BuildContext context) {
-    if (url.isEmpty) return Image.asset(placeholder, fit: fit);
-    return Image.network(
-      url,
+    return Image.asset(
+      product.assetImage,
       fit: fit,
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return const Center(
-          child: SizedBox(
-            width: 24,
-            height: 24,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
-        );
-      },
+      width: double.infinity,
+      height: double.infinity,
       errorBuilder: (context, error, stackTrace) =>
           Image.asset(placeholder, fit: fit),
     );

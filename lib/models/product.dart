@@ -23,7 +23,16 @@ class Product {
     this.specs = const {},
   });
 
-  /// Ürünün ait olduğu kategori (isimden türetilir).
+  /// JSON'daki görsel adresinin projedeki asset karşılığı.
+  ///
+  /// Örn: `https://wantapi.com/assets/images/iphone.png`
+  ///   →  `assets/images/products/iphone.jpg`
+  String get assetImage {
+    final fileName = image.split('/').last.split('.').first;
+    return 'assets/images/products/$fileName.jpg';
+  }
+
+  /// Ürünün kategorisi (isimden türetilir, filtreleme için).
   String get category {
     final lower = name.toLowerCase();
     if (lower.contains('iphone')) return 'iPhone';
@@ -34,18 +43,17 @@ class Product {
   }
 
   /// Fiyatı "$1,299" biçiminde gösterir.
-  String get formattedPrice => formatPrice(price, currency: currency);
+  String get formattedPrice => formatPrice(price);
 
   /// Herhangi bir tutarı "$1,299" biçiminde metne çevirir.
-  static String formatPrice(double amount, {String currency = 'USD'}) {
-    final symbol = currency == 'USD' ? r'$' : '$currency ';
+  static String formatPrice(double amount) {
     final whole = amount.toStringAsFixed(0);
     final buffer = StringBuffer();
     for (var i = 0; i < whole.length; i++) {
       if (i > 0 && (whole.length - i) % 3 == 0) buffer.write(',');
       buffer.write(whole[i]);
     }
-    return '$symbol$buffer';
+    return '\$$buffer';
   }
 
   factory Product.fromJson(Map<String, dynamic> json) {

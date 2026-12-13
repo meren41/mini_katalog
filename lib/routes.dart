@@ -4,16 +4,14 @@ import 'models/product.dart';
 import 'screens/cart_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/product_detail_screen.dart';
-import 'screens/product_list_screen.dart';
 
 /// Uygulamadaki named route tanımları.
 class AppRoutes {
   static const String home = '/';
-  static const String products = '/products';
   static const String detail = '/detail';
   static const String cart = '/cart';
 
-  /// Route argümanlarını okuyup ilgili sayfayı oluşturur.
+  /// Route adına göre sayfayı oluşturur ve route argümanlarını okur.
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case home:
@@ -21,15 +19,8 @@ class AppRoutes {
           settings: settings,
           builder: (_) => const HomeScreen(),
         );
-      case products:
-        // Argüman: başlangıçta seçili kategori (opsiyonel).
-        final category = settings.arguments as String?;
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => ProductListScreen(initialCategory: category),
-        );
       case detail:
-        // Argüman: detayı gösterilecek ürün (zorunlu).
+        // Route argümanı: detayı gösterilecek ürün.
         final product = settings.arguments as Product;
         return MaterialPageRoute(
           settings: settings,

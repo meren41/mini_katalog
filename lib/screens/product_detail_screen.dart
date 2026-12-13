@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../data/cart.dart';
 import '../models/product.dart';
+import '../theme/app_theme.dart';
+import '../widgets/back_app_bar.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_image.dart';
 
@@ -11,114 +13,206 @@ class ProductDetailScreen extends StatelessWidget {
 
   const ProductDetailScreen({super.key, required this.product});
 
+  /// JSON'daki özellik anahtarlarının Türkçe karşılıkları.
   static const _specLabels = {
     'chip': 'İşlemci',
     'material': 'Malzeme',
+    'materials': 'Malzeme',
     'camera': 'Kamera',
     'display': 'Ekran',
+    'screen': 'Ekran',
+    'brightness': 'Parlaklık',
     'battery': 'Pil',
+    'size': 'Boyut',
+    'weight': 'Ağırlık',
+    'audio': 'Ses',
+    'colors': 'Renkler',
+    'ports': 'Bağlantı',
+    'connectivity': 'Bağlantı',
+    'os': 'İşletim sis.',
+    'gps': 'GPS',
+    'design': 'Tasarım',
+    'case': 'Kasa',
+    'carbon': 'Karbon',
+    'pencil': 'Kalem',
+    'cancellation': 'Gürültü eng.',
+    'control': 'Kontrol',
+    'id': 'Kimlik',
+    'sensing': 'Sensör',
+    'home': 'Akıllı ev',
+    'feature': 'Özellik',
+    'driver': 'Sürücü',
   };
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text(product.category),
-        actions: const [CartButton(), SizedBox(width: 8)],
-      ),
+      appBar: const BackAppBar(label: 'Geri', actions: [CartButton()]),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: AspectRatio(
-              aspectRatio: 1.2,
+          AspectRatio(
+            aspectRatio: 1.15,
+            child: ColoredBox(
+              color: AppTheme.surfaceGrey,
               child: Hero(
                 tag: 'product-${product.id}',
-                child: ProductImage(url: product.image, fit: BoxFit.cover),
+                child: ProductImage(product: product),
               ),
             ),
           ),
-          const SizedBox(height: 20),
-          Text(
-            product.name,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  product.name,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  product.tagline,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppTheme.textGrey,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const _SectionTitle('Açıklama'),
+                Text(
+                  product.description,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    height: 1.5,
+                    color: Color(0xFF4B5563),
+                  ),
+                ),
+                if (product.specs.isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  const _SectionTitle('Özellikler'),
+                  // IntrinsicHeight: tüm kutular aynı yükseklikte olsun.
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (i, entry) in product.specs.entries.indexed)
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(left: i == 0 ? 0 : 8),
+                              child: _SpecTile(
+                                label: _specLabels[entry.key] ?? entry.key,
+                                value: entry.value,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            product.tagline,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.outline,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            product.formattedPrice,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          if (product.specs.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            Text('Özellikler', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Card(
-              child: Column(
-                children: product.specs.entries
-                    .map(
-                      (e) => ListTile(
-                        dense: true,
-                        leading: const Icon(Icons.check_circle_outline),
-                        title: Text(_specLabels[e.key] ?? e.key),
-                        trailing: Text(
-                          e.value,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    )
-                    .toList(),
-              ),
-            ),
-          ],
-          const SizedBox(height: 20),
-          Text('Açıklama', style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Text(
-            product.description,
-            style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
           ),
         ],
       ),
       bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: ListenableBuilder(
-          listenable: Cart.instance,
-          builder: (context, _) {
-            final inCart = Cart.instance.contains(product);
-            return FilledButton.icon(
-              onPressed: () {
-                Cart.instance.add(product);
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    SnackBar(
-                      content: Text('${product.name} sepete eklendi'),
-                      duration: const Duration(seconds: 1),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+          decoration: const BoxDecoration(
+            border: Border(top: BorderSide(color: AppTheme.borderGrey)),
+          ),
+          child: Row(
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Fiyat',
+                    style: TextStyle(fontSize: 12, color: AppTheme.textGrey),
+                  ),
+                  Text(
+                    product.formattedPrice,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
                     ),
-                  );
-              },
-              icon: Icon(inCart ? Icons.check : Icons.add_shopping_cart),
-              label: Text(
-                inCart ? 'Sepette – bir tane daha ekle' : 'Sepete ekle',
+                  ),
+                ],
               ),
-            );
-          },
+              const SizedBox(width: 20),
+              Expanded(
+                child: FilledButton(
+                  onPressed: () {
+                    Cart.instance.add(product);
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text('${product.name} sepete eklendi'),
+                          duration: const Duration(seconds: 1),
+                        ),
+                      );
+                  },
+                  child: const Text('Sepete Ekle'),
+                ),
+              ),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  final String text;
+
+  const _SectionTitle(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+}
+
+class _SpecTile extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _SpecTile({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppTheme.borderGrey),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(fontSize: 11, color: AppTheme.textGrey),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          ),
+        ],
       ),
     );
   }

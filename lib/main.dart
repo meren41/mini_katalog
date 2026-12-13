@@ -7,6 +7,7 @@ void main() {
   runApp(const MiniKatalogApp());
 }
 
+/// Uygulamanın kök widget'ı.
 class MiniKatalogApp extends StatelessWidget {
   const MiniKatalogApp({super.key});
 
