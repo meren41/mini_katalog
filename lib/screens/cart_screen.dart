@@ -23,13 +23,18 @@ class CartScreen extends StatelessWidget {
           appBar: const BackAppBar(label: 'Sepet'),
           body: items.isEmpty
               ? const _EmptyCart()
-              : ListView.separated(
+              : ListView.builder(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   itemCount: items.length,
-                  separatorBuilder: (_, _) =>
-                      const Divider(height: 1, indent: 16, endIndent: 16),
-                  itemBuilder: (context, index) =>
+                  itemBuilder: (context, index) => Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // İlk satır hariç her satırın üstüne ince çizgi.
+                      if (index > 0)
+                        const Divider(height: 1, indent: 16, endIndent: 16),
                       _CartTile(item: items[index]),
+                    ],
+                  ),
                 ),
           bottomNavigationBar: SafeArea(
             minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),

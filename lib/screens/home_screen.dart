@@ -63,47 +63,52 @@ class _HomeScreenState extends State<HomeScreen> {
             }
             final products = _filter(snapshot.data!);
 
-            return CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(child: _buildTopBar()),
-                SliverToBoxAdapter(child: _buildHeader(cs)),
-                SliverToBoxAdapter(child: _buildSearch()),
-                SliverToBoxAdapter(child: _buildBanner()),
-                SliverToBoxAdapter(child: _buildCategories()),
+            // Sayfanın tamamı tek bir ListView içinde kayar; ürün kartları
+            // bu listenin içindeki GridView.builder ile çizilir.
+            return ListView(
+              children: [
+                _buildTopBar(),
+                _buildHeader(cs),
+                _buildSearch(),
+                _buildBanner(),
+                _buildCategories(),
                 if (products.isEmpty)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 60),
-                      child: Center(
-                        child: Text(
-                          'Aramana uygun ürün bulunamadı.',
-                          style: TextStyle(color: cs.onSurfaceVariant),
-                        ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 60),
+                    child: Center(
+                      child: Text(
+                        'Aramana uygun ürün bulunamadı.',
+                        style: TextStyle(color: cs.onSurfaceVariant),
                       ),
                     ),
                   )
                 else
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                    sliver: SliverGrid.builder(
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 20,
-                            crossAxisSpacing: 14,
-                            mainAxisExtent: 250,
-                          ),
-                      itemCount: products.length,
-                      itemBuilder: (context, index) =>
-                          ProductCard(product: products[index]),
-                    ),
-                  ),
-                SliverToBoxAdapter(child: _buildFooter(cs)),
+                  _buildProductGrid(products),
+                _buildFooter(cs),
               ],
             );
           },
         ),
       ),
+    );
+  }
+
+  /// Ürün kartlarını 2 sütunlu ızgarada gösterir.
+  Widget _buildProductGrid(List<Product> products) {
+    return GridView.builder(
+      // Dıştaki ListView kaydırdığı için ızgara kendi içinde kaymaz ve
+      // yüksekliğini içeriğine göre alır.
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 20,
+        crossAxisSpacing: 14,
+        mainAxisExtent: 250,
+      ),
+      itemCount: products.length,
+      itemBuilder: (context, index) => ProductCard(product: products[index]),
     );
   }
 

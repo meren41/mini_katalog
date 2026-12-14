@@ -7,10 +7,49 @@ import '../widgets/cart_button.dart';
 import '../widgets/product_image.dart';
 
 /// Ürün detay sayfası. Ürün, route argümanı olarak gelir.
-class ProductDetailScreen extends StatelessWidget {
+class ProductDetailScreen extends StatefulWidget {
   final Product product;
 
   const ProductDetailScreen({super.key, required this.product});
+
+  @override
+  State<ProductDetailScreen> createState() => _ProductDetailScreenState();
+}
+
+class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  /// Bu üründen sepette kaç adet olduğu; buton yazısında gösterilir.
+  late int _inCart = Cart.instance.quantityOf(widget.product);
+
+  @override
+  void initState() {
+    super.initState();
+    // Sepet sayfasında adet değişirse geri dönünce doğru sayı görünsün.
+    Cart.instance.addListener(_syncFromCart);
+  }
+
+  @override
+  void dispose() {
+    Cart.instance.removeListener(_syncFromCart);
+    super.dispose();
+  }
+
+  void _syncFromCart() {
+    setState(() => _inCart = Cart.instance.quantityOf(widget.product));
+  }
+
+  /// "Sepete Ekle" butonu: ürünü sepete ekler ve sayacı setState ile günceller.
+  void _addToCart() {
+    Cart.instance.add(widget.product);
+    setState(() => _inCart = Cart.instance.quantityOf(widget.product));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('${widget.product.name} sepete eklendi'),
+          duration: const Duration(seconds: 1),
+        ),
+      );
+  }
 
   /// JSON'daki özellik anahtarlarının Türkçe karşılıkları.
   static const _specLabels = {
@@ -46,6 +85,7 @@ class ProductDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final product = widget.product;
 
     return Scaffold(
       appBar: const BackAppBar(label: 'Geri', actions: [CartButton()]),
@@ -143,18 +183,10 @@ class ProductDetailScreen extends StatelessWidget {
               const SizedBox(width: 20),
               Expanded(
                 child: FilledButton(
-                  onPressed: () {
-                    Cart.instance.add(product);
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        SnackBar(
-                          content: Text('${product.name} sepete eklendi'),
-                          duration: const Duration(seconds: 1),
-                        ),
-                      );
-                  },
-                  child: const Text('Sepete Ekle'),
+                  onPressed: _addToCart,
+                  child: Text(
+                    _inCart == 0 ? 'Sepete Ekle' : 'Sepete Ekle ($_inCart)',
+                  ),
                 ),
               ),
             ],

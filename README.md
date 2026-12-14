@@ -20,10 +20,10 @@ Uygulama; widget yapısı, sayfa geçişleri (Navigator / Named Routes), route a
 
 ## Özellikler
 
-- **Keşfet (ana sayfa / ürün listesi):** arama kutusu, banner, kategori filtresi ve `GridView` ile 2 sütunlu ürün kartları
-- **Ürün detayı:** büyük ürün görseli, açıklama, özellik kutuları, fiyat ve "Sepete Ekle" butonu
-- **Sepet (simülasyon):** `ListView` + `ListTile` ile ürünler, adet arttırma/azaltma, toplam tutar, "Siparişi Tamamla"
-- Sepet ikonundaki rozet, sepete ürün eklendikçe tüm sayfalarda anında güncellenir
+- **Keşfet (ana sayfa / ürün listesi):** arama kutusu, banner, kategori filtresi (`setState`) ve `GridView.builder` ile 2 sütunlu ürün kartları
+- **Ürün detayı:** büyük ürün görseli, açıklama, özellik kutuları, fiyat ve "Sepete Ekle" butonu (sepetteki adet `setState` ile buton üzerinde güncellenir)
+- **Sepet (simülasyon):** `ListView.builder` + `ListTile` ile ürünler, adet arttırma/azaltma, toplam tutar, "Siparişi Tamamla"
+- Sepet ikonundaki rozet, sepete ürün eklendikçe `setState` ile tüm sayfalarda anında güncellenir
 - **Karanlık mod:** ana sayfadaki ay/güneş butonu ile açık ve karanlık tema arasında geçiş
 - Sayfa sonunda mağaza adı ve iletişim adresi (meren@gmail.com)
 - Chrome veya Windows'ta açıldığında uygulama ekranda telefon çerçevesi içinde gösterilir
@@ -49,7 +49,7 @@ lib/
 │   └── product.dart                # Ürün modeli (fromJson / toJson)
 ├── data/
 │   ├── product_repository.dart     # JSON asset'ten veri okuma (API simülasyonu)
-│   └── cart.dart                   # Sepet state'i (ChangeNotifier)
+│   └── cart.dart                   # Sepet verisi (ChangeNotifier)
 ├── screens/
 │   ├── home_screen.dart            # Keşfet: arama, banner, filtre, ürün grid'i
 │   ├── product_detail_screen.dart  # Ürün detayı
@@ -57,7 +57,7 @@ lib/
 └── widgets/
     ├── product_card.dart           # GridView ürün kartı
     ├── product_image.dart          # Image.asset ile ürün görseli
-    ├── cart_button.dart            # Rozetli sepet butonu
+    ├── cart_button.dart            # Rozetli sepet butonu (setState)
     ├── back_app_bar.dart           # "< Geri" başlıklı AppBar
     ├── theme_toggle_button.dart    # Açık/karanlık mod butonu
     └── phone_frame.dart            # Web/Windows'ta telefon çerçevesi
@@ -92,7 +92,6 @@ final product = settings.arguments as Product;
 
 Banner (`https://wantapi.com/assets/banner.png`) ve ürün görselleri aynı kaynaktan alınıp `assets/images/` altına eklenmiştir. Banner üzerindeki yazı, mağaza adı (MEREN STORE) ve iletişim adresiyle değiştirilmiştir. Görseller `Image.asset` ile gösterildiği için uygulama internet bağlantısı olmadan da çalışır.
 
-> Bu adresler gerçek bir e-ticaret altyapısını temsil etmez; yalnızca eğitim ve demo amaçlıdır.
 
 ## Çalıştırma Adımları
 

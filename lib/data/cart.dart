@@ -15,8 +15,9 @@ class CartItem {
 /// Basit sepet simülasyonu.
 ///
 /// Ekstra paket kullanmadan state yönetimi için Flutter'ın kendi
-/// [ChangeNotifier] sınıfı kullanılır. Ekranlar [ListenableBuilder] ile
-/// sepeti dinler ve her değişiklikte yeniden çizilir.
+/// [ChangeNotifier] sınıfı kullanılır. Sepet butonu ve ürün detayı sepeti
+/// dinler ve değişiklikte `setState` ile kendini günceller; sepet sayfası
+/// [ListenableBuilder] ile yeniden çizilir.
 class Cart extends ChangeNotifier {
   Cart._();
   static final Cart instance = Cart._();
@@ -30,6 +31,9 @@ class Cart extends ChangeNotifier {
   double get totalPrice => _items.values.fold(0, (sum, i) => sum + i.total);
 
   bool contains(Product product) => _items.containsKey(product.id);
+
+  /// Bu üründen sepette kaç adet olduğu.
+  int quantityOf(Product product) => _items[product.id]?.quantity ?? 0;
 
   void add(Product product) {
     final existing = _items[product.id];
